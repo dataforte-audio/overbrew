@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dataforte-audio/site-spec/v1/plugin.schema.json",
+  "schema_version": 1,
+  "id": "overbrew",
+  "name": "Overbrew",
+  "tagline": "The Harmonic Percolator, as a real circuit solve",
+  "categories": [
+    "fuzz"
+  ],
+  "tags": [
+    "fuzz",
+    "germanium",
+    "harmonic-percolator",
+    "steve-albini"
+  ],
+  "features": [
+    "Two Ebers-Moll transistors: germanium 2N404A into silicon 2N3565",
+    "The shared AC-grounded emitter node and its local feedback",
+    "Stock and Albini component sets behind MODEL",
+    "Germanium, silicon or no clipper behind CLIP"
+  ],
+  "based_on": {
+    "circuit": "Harmonic Percolator",
+    "maker": "Interfax",
+    "note": "The 1970s hybrid germanium/silicon fuzz Steve Albini made famous, after the Aion FX trace and Madbean's measurements."
+  },
+  "status": "stable",
+  "hero": "images/hero.png",
+  "hero_alt": "Overbrew at its default settings",
+  "gallery": [],
+  "demos": [],
+  "presets_file": "presets.json",
+  "attribution": [
+    {
+      "name": "DPF",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/DISTRHO/DPF"
+    },
+    {
+      "name": "Faust",
+      "license": "GPL-2.0-or-later",
+      "url": "https://faust.grame.fr"
+    }
+  ],
+  "links": {}
+}
