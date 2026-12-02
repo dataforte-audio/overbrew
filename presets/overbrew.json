@@ -1,0 +1,107 @@
+{
+  "$comment": "Source of truth for the Overbrew presets. Edit this file and run 'make presets' to regenerate plugins/Overbrew/Presets.hpp (DPF programs, exported to LV2 presets.ttl/manifest.ttl and to VST3/CLAP). The parameter order below must match the Parameters enum in DistrhoPluginInfo.h (harmonics, balance, model, clip); program 0 must equal 'defaults'. Model: 0 = Stock, 1 = Albini. Clip: 0 = Germanium, 1 = Off, 2 = Silicon.",
+  "parameters": [
+    "harmonics",
+    "balance",
+    "model",
+    "clip"
+  ],
+  "ranges": {
+    "harmonics": [0.0, 10.0],
+    "balance": [0.0, 10.0],
+    "model": [0.0, 1.0],
+    "clip": [0.0, 2.0]
+  },
+  "integers": [
+    "model",
+    "clip"
+  ],
+  "defaults": {
+    "harmonics": 6.5,
+    "balance": 9.0,
+    "model": 1,
+    "clip": 0
+  },
+  "presets": [
+    {
+      "name": "Albini Standard (default)",
+      "values": {
+        "harmonics": 6.5,
+        "balance": 9.0,
+        "model": 1,
+        "clip": 0
+      },
+      "source": "The Albini component set (R1 51k, R2 91k, R3 3M9, C4 2u2, C5 1n5) with the original germanium clipper at a mid Harmonics setting: the everyday voice, thick and compressed but still articulate."
+    },
+    {
+      "name": "Stock Snarl",
+      "values": {
+        "harmonics": 8.0,
+        "balance": 7.5,
+        "model": 0,
+        "clip": 0
+      },
+      "source": "The stock Interfax values (R1 220k, R2 20k, R3 750k, C4 1u, C5 1n) driven hard. Madbean's comparison of the two builds: the stock unit is the more unruly, more compressed and noisier of the two."
+    },
+    {
+      "name": "Warm Boost",
+      "values": {
+        "harmonics": 3.0,
+        "balance": 5.5,
+        "model": 1,
+        "clip": 1
+      },
+      "source": "Low Harmonics with the clipper lifted: the pedal's clean-ish boost side (Aion FX: at low settings it is capable of warm, subtle coloration). Balance is pulled back because the lifted clipper is much louder - Madbean warns to turn the balance down for the no-diode position."
+    },
+    {
+      "name": "Velcro",
+      "values": {
+        "harmonics": 10.0,
+        "balance": 8.5,
+        "model": 1,
+        "clip": 0
+      },
+      "source": "Harmonics at maximum into the germanium pair: the ripped-velvet, sputtering fuzz the pedal is known for. The asymmetric 1N695/4k7 clipper keeps the fundamental and adds strong even-order content."
+    },
+    {
+      "name": "Silicon Wall",
+      "values": {
+        "harmonics": 9.0,
+        "balance": 4.5,
+        "model": 0,
+        "clip": 2
+      },
+      "source": "Stock values with the symmetric silicon pair (two 1N914 each way, Aion's alternate clipper): harder and more squared than the germanium side, and roughly 15 dB louder, so Balance sits much lower."
+    },
+    {
+      "name": "Glass Room",
+      "values": {
+        "harmonics": 4.5,
+        "balance": 5.0,
+        "model": 1,
+        "clip": 2
+      },
+      "source": "Albini values, moderate Harmonics, silicon clipper: the most open and least compressed setting here, with the sharper symmetric edges."
+    },
+    {
+      "name": "Rolled Back",
+      "values": {
+        "harmonics": 2.5,
+        "balance": 8.0,
+        "model": 0,
+        "clip": 0
+      },
+      "source": "Low Harmonics with the stock values and the germanium clipper: the input attenuator behaves like rolling the guitar volume down, which is exactly how Aion describes the Harmonics control."
+    },
+    {
+      "name": "Splat",
+      "values": {
+        "harmonics": 10.0,
+        "balance": 5.0,
+        "model": 1,
+        "clip": 2
+      },
+      "source": "Albini values, Harmonics maxed, symmetric silicon: the most aggressive setting in the set, tight and percussive rather than sputtery."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<div class="mod-pedal ob-pedal">
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+    <div class="ob-fader ob-harmonics" mod-role="input-control-port" mod-port-symbol="harmonics" mod-widget="film"></div>
+    <div class="ob-fader ob-balance" mod-role="input-control-port" mod-port-symbol="balance" mod-widget="film"></div>
+    <div class="ob-tog ob-model" mod-role="input-control-port" mod-port-symbol="model" mod-widget="film"></div>
+    <div class="ob-tog ob-clip" mod-role="input-control-port" mod-port-symbol="clip" mod-widget="film"></div>
+    <div class="ob-led" mod-role="bypass-light"></div>
+    <div class="ob-bypass" mod-role="bypass"></div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>
