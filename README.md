@@ -169,10 +169,10 @@ behaviour, not a bug. The preset table lives in
 
 The desktop UI is cairo (CPU raster, no OpenGL) in a fixed 320×580 design
 space, resizable from 0.5x with the aspect ratio kept, and HiDPI-aware.
-The two faders are click-to-position and drag; Shift is fine, the wheel
-works, and a double-click resets a fader. The switches step on click and
-the footswitch toggles bypass. Linux hosts use `ui:X11UI`; on Wayland the
-UI runs through XWayland (LV2 has no Wayland UI type).
+The two faders are click-to-position and drag; the wheel works (Shift
+gives finer steps), and a double-click resets a fader. The switches step
+on click and the footswitch toggles bypass. Linux hosts use `ui:X11UI`; on
+Wayland the UI runs through XWayland (LV2 has no Wayland UI type).
 
 The same `plugins/Overbrew/Artwork.hpp` renders the **modgui**
 (`make modgui`): a 0.8x CSS pedal with 61-frame fader strips, toggle
