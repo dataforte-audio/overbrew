@@ -92,6 +92,26 @@ close_plugin(LV2_Handle h)
   desc->cleanup(h);
 }
 
+/* Render `total` samples of `sig` through `h` in fixed BLOCK chunks
+   (pat == NULL) or in the repeating block-size pattern `pat`. A host may
+   run in freewheeling/offline mode and pick any block size, so the output
+   must not depend on the chunking. */
+static void
+render_blockpattern(LV2_Handle h, const float *sig, float *dst, int total,
+                    const int *pat, int npat)
+{
+  int pos = 0, k = 0;
+  while (pos < total) {
+    int n = pat ? pat[k++ % npat] : BLOCK;
+    if (n > total - pos)
+      n = total - pos;
+    memcpy(in, sig + pos, (size_t)n * sizeof(float));
+    desc->run(h, (uint32_t)n);
+    memcpy(dst + pos, out, (size_t)n * sizeof(float));
+    pos += n;
+  }
+}
+
 /* Run a sine of the given frequency and peak amplitude for ~0.6 s,
    return the output rms over the last block; *finite reports NaN/Inf,
    *peak / *neg are the largest positive / negative sample. */
@@ -345,6 +365,34 @@ main(int argc, char **argv)
       if (h2)
         close_plugin(h2);
     }
+  }
+
+  /* ---- freewheeling: block size must not change the output ----------- */
+  {
+    static float sig[4096], fixed[4096], patched[4096];
+    const int pat[] = { 1, 3, 7, 33, 2, BLOCK - 1, 5, BLOCK / 2 };
+    char msg[160];
+    for (int i = 0; i < 4096; ++i)
+      sig[i] = (i == 0) ? 0.5f : (i == 700) ? -0.25f : 0.0f;
+    defaults();
+    LV2_Handle ha = open_plugin(48000.0);
+    render_blockpattern(ha, sig, fixed, 4096, NULL, 0);
+    close_plugin(ha);
+    defaults();
+    LV2_Handle hb = open_plugin(48000.0);
+    render_blockpattern(hb, sig, patched, 4096, pat,
+                        (int)(sizeof pat / sizeof pat[0]));
+    close_plugin(hb);
+    double maxdiff = 0.0;
+    for (int i = 0; i < 4096; ++i) {
+      double d = fabs(fixed[i] - patched[i]);
+      if (d > maxdiff)
+        maxdiff = d;
+    }
+    snprintf(msg, sizeof msg,
+             "block size 1..%d does not change the output (maxdiff %.1e)",
+             BLOCK, maxdiff);
+    check(ha && hb && maxdiff < 1e-6, msg);
   }
 
   dlclose(lib);
