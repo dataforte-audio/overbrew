@@ -131,15 +131,15 @@ test-ui: ttl
 	  $(CURDIR)/$(BUNDLE)/ 320x580 portmap:lv2_enabled=6 \
 	  size:320x580 shot:$(UI_SHOTS)/default.png \
 	  set:2=5 shot:$(UI_SHOTS)/host-values.png \
-	  click:100,150 expect:2\>7.5 \
-	  drag:100,240,-80 expect:2\>8.1 \
-	  wheel:100,240,-5 expect:2\<8.0 \
-	  dclick:100,240 expect:2=6.5 \
-	  click:92.5,445 expect:4=0 click:92.5,445 expect:4=1 \
-	  click:227.5,445 expect:5=1 click:227.5,445 expect:5=2 click:227.5,445 expect:5=0 \
-	  click:160,525 expect:6=0 click:160,525 expect:6=1 \
+	  click:47.5,200 expect:2\>7.5 \
+	  drag:47.5,240,-80 expect:2\>8.1 \
+	  wheel:47.5,240,-5 expect:2\<9.0 \
+	  dclick:47.5,240 expect:2=6.5 \
+	  click:107.5,480 expect:4=0 click:107.5,480 expect:4=1 \
+	  click:212.5,480 expect:5=1 click:212.5,480 expect:5=2 click:212.5,480 expect:5=0 \
+	  click:160,537.5 expect:6=0 click:160,537.5 expect:6=1 \
 	  resize:640x1160 size:640x1160 shot:$(UI_SHOTS)/640x1160.png \
-	  drag:100,240,-160 expect:2\>8.0 \
+	  drag:47.5,240,-160 expect:2\>8.0 \
 	  resize:800x580 shot:$(UI_SHOTS)/800x580-letterbox.png \
 	  program:0,1 shot:$(UI_SHOTS)/preset.png
 

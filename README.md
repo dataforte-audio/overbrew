@@ -162,10 +162,25 @@ behaviour, not a bug. The preset table lives in
   an octave-down mode.
 * The bipolar transistor models have no parasitic capacitances; the
   pedal's top end is set by C5/C6, not by device fT.
-* The silkscreen and the beige hammertone case are our own; no
-  manufacturer trade dress is reproduced.
+* The silkscreen, the case and the face are our own; no manufacturer
+  trade dress is reproduced.
 
 ## GUI
+
+The face is a full-bleed cairo scene, *The Moka*: a curvy stove-top moka
+pot on a lit gas hob in a warm tiled kitchen. The pot is our own design —
+rounded boiler, flared upper chamber, brass waist band with rivets, a
+wide lid with a small vent, a short spout and a bolted black handle — with
+no octagonal facet and no maker's mark, so it reads as an Italian moka
+rather than any particular brand.
+
+The controls sit in the scene: HARMONICS and BALANCE are the two glass
+**sight glasses** flanking the pot (the fader caps are the floats, each
+scale on the outside of its tube so the pair reads symmetrically), MODEL
+and CLIP are **slide switches** on the hob front with their positions
+printed under them, the CHECK lamp is the **pilot light** between them and
+the footswitch is the **ignition button** on the hob. The silkscreen
+lettering, the extra switches and the whole scene are ours.
 
 The desktop UI is cairo (CPU raster, no OpenGL) in a fixed 320×580 design
 space, resizable from 0.5x with the aspect ratio kept, and HiDPI-aware.
